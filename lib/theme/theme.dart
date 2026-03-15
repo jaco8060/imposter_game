@@ -20,10 +20,9 @@ class AppTheme {
       secondary: secondaryColor,
     ),
     primaryColor: primaryColor,
-    toggleableActiveColor: secondaryColor,
     scaffoldBackgroundColor: Colors.white,
     textTheme: _textTheme,
-    cardTheme: const CardTheme(
+    cardTheme: const CardThemeData(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(16)),
       ),
@@ -31,14 +30,43 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.resolveWith<Color?>((
+        Set<WidgetState> states,
+      ) {
+        if (states.contains(WidgetState.disabled)) return null;
+        if (states.contains(WidgetState.selected)) return secondaryColor;
+        return null;
+      }),
+    ),
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.resolveWith<Color?>((
+        Set<WidgetState> states,
+      ) {
+        if (states.contains(WidgetState.disabled)) return null;
+        if (states.contains(WidgetState.selected)) return secondaryColor;
+        return null;
+      }),
+    ),
     switchTheme: SwitchThemeData(
-      thumbColor: MaterialStateProperty.all(accentColor),
-      trackColor: MaterialStateProperty.all(primaryColor.withOpacity(0.5)),
+      thumbColor: WidgetStateProperty.resolveWith<Color?>((
+        Set<WidgetState> states,
+      ) {
+        if (states.contains(WidgetState.disabled)) return null;
+        if (states.contains(WidgetState.selected)) return secondaryColor;
+        return accentColor;
+      }),
+      trackColor: WidgetStateProperty.resolveWith<Color?>((
+        Set<WidgetState> states,
+      ) {
+        if (states.contains(WidgetState.disabled)) return null;
+        if (states.contains(WidgetState.selected)) return secondaryColor;
+        // opacity is deprecated earlier but using withAlpha avoids the issue
+        return primaryColor.withAlpha((0.5 * 0xFF).round());
+      }),
     ),
   );
 
